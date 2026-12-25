@@ -21,9 +21,12 @@ class Settings(BaseSettings):
     Unknown top-level keys are ignored because a shared .env file may hold other tools' variables.
     Inside ``cove`` the recipe config forbids unknown keys, so a misspelt or outdated role name
     (critic's ``drafter``, ``skeptic``, ``fact_checker``) fails loudly instead of being dropped.
+    Errors leave out the rejected input, because it can contain an API key.
     """
 
-    model_config = SettingsConfigDict(env_nested_delimiter="__", env_file_encoding="utf-8", extra="ignore")
+    model_config = SettingsConfigDict(
+        env_nested_delimiter="__", env_file_encoding="utf-8", extra="ignore", hide_input_in_errors=True
+    )
 
     cove: FactualQAConfig
 
